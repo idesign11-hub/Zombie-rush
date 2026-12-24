@@ -16,5 +16,5 @@
   "rewards": { "freeCoinsMin": 120, "freeCoinsShareOfPrice": 0.35, "videoCoinMultiplier": 3, "fireBoostSeconds": 30, "damageBoostSeconds": 45 },
   "limits": { "freeCoinsPerDay": 8, "freeCoinsCooldownSec": 60, "luckyPerDay": 3, "luckyCooldownSec": 300, "boostAdsPerDay": 6 },
   "interstitial": { "everyNLevels": 2, "minSecondsBetween": 90, "minSecondsAfterLaunch": 90 },
-  "privacyPolicyUrl": ""
+  "privacyPolicyUrl": "https://idesign11-hub.github.io/Zombie-rush/privacy-policy.html"
 }
