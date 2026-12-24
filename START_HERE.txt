@@ -1,0 +1,53 @@
+ZOMBIE RUSH: ARMY EVOLUTION - YAHAN SE SHURU KAREIN
+===================================================
+
+STEP 1 - GitHub par upload
+  a) github.com par free account banayein.
+  b) "New repository" > naam: zombie-rush > Public (free GitHub Pages ke liye) > Create.
+  c) Zip ko extract karein. Repo mein "uploading an existing file" par click karein aur
+     zombie-rush folder ke ANDAR ki saari cheezein drag karein > Commit changes.
+  d) Check karein ke repo mein ".github/workflows" folder nazar aa raha hai.
+     Agar nahi: "Add file > Create new file", naam likhein
+     .github/workflows/build-debug-apk.yml aur file ka text paste kar dein
+     (build-release-aab.yml ke liye bhi yehi).
+  Note: Public repo ka code sab dekh sakte hain.
+
+STEP 2 - Test APK banayein
+  Actions tab > "1 - Build test APK" > Run workflow. Intezar karein (taqreeban 5-10 minute).
+  Green tick: run kholein > neeche "Artifacts" > ZombieRush-test-APK download > unzip.
+  Red cross: run kholein, laal step ka error copy karke mujhe (Claude) bhej dein.
+
+STEP 3 - Phone par test
+  app-debug.apk phone mein copy karke install karein ("Install unknown apps" allow karein).
+  Is APK mein sirf Google ke TEST ads hain. docs/ADMOB_SETUP.md ki checklist chalayein.
+
+STEP 4 - Privacy policy
+  docs/privacy-policy.html aur docs/support.html mein [YOUR NAME], [YOUR EMAIL], [DATE] bharein.
+  Repo > Settings > Pages > Deploy from a branch > main, folder /docs > Save.
+  Link: https://USERNAME.github.io/zombie-rush/privacy-policy.html
+
+STEP 5 - Signing key (sirf aap ke paas rahegi)
+  a) Java JDK install karein, phir make-keystore.bat double-click karein.
+     Password khud chunein aur likh kar mehfooz rakhein.
+  b) Repo > Settings > Secrets and variables > Actions > New repository secret:
+       ZR_KEYSTORE_B64        = zombierush.b64 file ka poora text
+       ZR_KEYSTORE_PASSWORD   = aap ka password
+       ZR_KEY_ALIAS           = zombierush
+       ZR_KEY_PASSWORD        = key password (agar alag nahi poocha to wahi password)
+  c) zombierush.jks ka backup 2 jagah rakhein. Kisi ko na bhejein, mujhe bhi nahi.
+
+STEP 6 - AdMob (aap khud)
+  docs/ADMOB_SETUP.md follow karein. Jab tak yeh mukammal nahi, release build mein ads band rahenge.
+
+STEP 7 - AAB banayein
+  Actions > "2 - Build release AAB" > Run workflow > artifact download.
+
+STEP 8 - Google Play Console (aap khud)
+  - Developer account: $25 ek dafa, ID verification zaroori.
+  - Naya personal account: pehle 12 testers ke saath 14 din lagatar closed test,
+    phir production access ki request.
+  - AAB upload karein. Text, icon, screenshots "store" folder se lein.
+  - Content rating aur Data safety: store/content-rating-and-data-safety.md
+
+Payment, password, identity verification aur Google ki approval: yeh sab sirf aap kar sakte hain.
+Earnings ki koi guarantee nahi; yeh players aur ads par depend karti hai.

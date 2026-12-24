@@ -1,0 +1,48 @@
+name: 2 - Build release AAB (Google Play)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    env:
+      ZR_BUILD: release
+      ZR_KEYSTORE_B64: ${{ secrets.ZR_KEYSTORE_B64 }}
+      ZR_KEYSTORE_PASSWORD: ${{ secrets.ZR_KEYSTORE_PASSWORD }}
+      ZR_KEY_ALIAS: ${{ secrets.ZR_KEY_ALIAS }}
+      ZR_KEY_PASSWORD: ${{ secrets.ZR_KEY_PASSWORD }}
+    steps:
+      - name: Check signing secrets
+        run: |
+          for v in ZR_KEYSTORE_B64 ZR_KEYSTORE_PASSWORD ZR_KEY_ALIAS ZR_KEY_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v is missing. See START_HERE.txt step 5."; exit 1; }
+          done
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, package-manager-cache: false }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npx cap add android
+      - run: npx cap sync android
+      - name: Restore keystore
+        run: |
+          echo "$ZR_KEYSTORE_B64" | sed '/CERTIFICATE/d' | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/zr.jks"
+          echo "ZR_KEYSTORE_FILE=$RUNNER_TEMP/zr.jks" >> "$GITHUB_ENV"
+      - run: npm run android:setup
+        env:
+          ZR_VERSION_CODE: ${{ github.run_number }}
+      - run: ./gradlew bundleRelease --no-daemon
+        working-directory: android
+      - name: Verify the bundle is signed
+        run: jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ZombieRush-release-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/zr.jks"

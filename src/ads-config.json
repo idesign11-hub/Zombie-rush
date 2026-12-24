@@ -1,0 +1,20 @@
+{
+  "_help": "Leave mode=test until your AdMob account, consent message and privacy policy are ready. See docs/ADMOB_SETUP.md",
+  "mode": "test",
+  "productionEnabled": false,
+  "consentConfigured": false,
+  "androidAppId": "",
+  "rewardedAdUnitId": "",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "testIds": {
+    "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+    "rewardedAdUnitId": "ca-app-pub-3940256099942544/5224354917",
+    "interstitialAdUnitId": "ca-app-pub-3940256099942544/1033173712",
+    "bannerAdUnitId": "ca-app-pub-3940256099942544/9214589741"
+  },
+  "rewards": { "freeCoinsMin": 120, "freeCoinsShareOfPrice": 0.35, "videoCoinMultiplier": 3, "fireBoostSeconds": 30, "damageBoostSeconds": 45 },
+  "limits": { "freeCoinsPerDay": 8, "freeCoinsCooldownSec": 60, "luckyPerDay": 3, "luckyCooldownSec": 300, "boostAdsPerDay": 6 },
+  "interstitial": { "everyNLevels": 2, "minSecondsBetween": 90, "minSecondsAfterLaunch": 90 },
+  "privacyPolicyUrl": ""
+}
