@@ -50,9 +50,9 @@ if (System.getenv("ZR_KEYSTORE_FILE")) {
         signingConfigs {
             zr {
                 storeFile file(System.getenv("ZR_KEYSTORE_FILE"))
-                storePassword System.getenv("ZR_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("ZR_KEY_ALIAS")
-                keyPassword System.getenv("ZR_KEY_PASSWORD")
+                storePassword System.getenv("ZR_KEYSTORE_PASSWORD").trim()
+                keyAlias System.getenv("ZR_KEY_ALIAS").trim()
+                keyPassword System.getenv("ZR_KEY_PASSWORD").trim()
             }
         }
         buildTypes { release { signingConfig signingConfigs.zr } }
